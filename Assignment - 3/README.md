@@ -1,36 +1,63 @@
-# Assignment 3 — Scholarship Distribution (Greedy)
+# Assignment 3 — Greedy & Dynamic Programming
 
-A college has a limited budget `B` for scholarships. Each of `N` students has a minimum scholarship amount they will accept. Each student gets at most one scholarship. Award as many students as possible without exceeding the budget.
+Two problems in Java, each with its own source file and sample test cases.
+
+```
+Assignment - 3/
+├── ScholarshipDistribution.java   (greedy)
+├── MaximumLearningPoints.java     (DP)
+└── tests/
+    ├── scholarship-distribution/
+    │   ├── sample1_input.txt
+    │   ├── sample1_expected.txt
+    │   ├── sample2_input.txt
+    │   └── sample2_expected.txt
+    └── max-learning-points/
+        ├── sample1_input.txt
+        ├── sample1_expected.txt
+        ├── sample2_input.txt
+        └── sample2_expected.txt
+```
 
 ## Build & run
 
 ```bash
-javac ScholarshipDistribution.java
-java ScholarshipDistribution < tests/sample1_input.txt
+javac <ClassName>.java
+java <ClassName> < tests\<problem-folder>\sample1_input.txt
 ```
 
 Windows PowerShell:
 
 ```powershell
-Get-Content tests\sample1_input.txt | java ScholarshipDistribution
+Get-Content tests\scholarship-distribution\sample1_input.txt | java ScholarshipDistribution
 ```
 
-## Approach
+## 1. Scholarship Distribution (Greedy)
 
-Sort requirements ascending and greedily award the cheapest students first; stop when the next student would exceed the budget. Sorting is optimal because any set of `k` students can be awarded iff the sum of the `k` cheapest requirements fits the budget.
+`N` students each demand a minimum scholarship amount; budget is `B`. Each student gets at most one scholarship. Award as many students as possible within budget.
 
-**Complexity:** `O(N log N)` time, `O(N)` space.
+**Approach:** sort requirements ascending and take the cheapest first, stopping when the budget would be exceeded. `O(N log N)` time, `O(N)` space.
 
-## Input
+**Input:** `N B`, then `N` scholarship amounts.
 
-```
-N B
-s_1 s_2 ... s_N
-```
+**Samples:**
 
-## Samples
-
-| Sample | N | B | Sorted requirements | Computed | Expected |
+| Sample | N | B | Sorted | Computed | Expected |
 |---|---|---|---|---|---|
 | 1 | 5 | 20 | `2,4,5,6,8` | 4 | 4 ✅ |
 | 2 | 4 | 10 | `2,3,5,7` | 3 | 3 ✅ |
+
+## 2. Maximum Learning Points (DP)
+
+`N` topics in order, each worth some learning points. The student solves one topic per day but cannot pick two consecutive topics (fatigue). Maximize total points.
+
+**Approach:** classic "house robber" DP — `dp[i] = max(dp[i-1], dp[i-2] + points[i])`, kept as two rolling variables. `O(N)` time, `O(1)` space.
+
+**Input:** `N`, then `N` point values.
+
+**Samples:**
+
+| Sample | N | Points | Computed | Expected |
+|---|---|---|---|---|
+| 1 | 6 | `5,1,2,10,6,2` | 17 | 17 ✅ |
+| 2 | 5 | `3,2,7,10,12` | 22 | 22 ✅ |
