@@ -1,33 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XYZ Bank</title>
-</head>
-<body>
-    <h1 id="hover" style="display: inline-block;">Welcome Customers !!!</h1>
+# EPAM Project 26 - Assignment 1
 
-    <p id="demo">
-        Follow the below Steps to get Diwali coupon: <br>
-        <ol>
-            <li>Enter your customer ID in the textbox</li>
-            <li>Click on validate customer button</li>
-            <li>Click on Register button to hide all the above steps and can apply for coupons</li>
-        </ol> 
-    </p>
+## Overview
+This project is a simple client-side web assignment for the XYZ Bank coupon validation scenario.
 
-    <button type="button" id="register">Click here to Register</button>
-    <br><br>
+The user can:
+- Enter a customer ID
+- Validate the customer ID
+- Generate a coupon code when the ID is valid
+- Receive a welcome alert when hovering over the heading
+- Hide the registration button after it is clicked
 
-    <p>Enter Customer ID:</p>
-    <input id="custID" type="text" name="customerID">
-    <br><br>
+## Project Structure
+- `Assignment - 1/Case Study - XYZ - bank scenerio 1.html` - main HTML page
+- `Assignment - 1/app.js` - JavaScript logic for validation and coupon generation
 
-    <button type="button1" id="validate">Validate customer</button>
+## How to Use
+1. Open `Assignment - 1/Case Study - XYZ - bank scenerio 1.html` in a web browser.
+2. Hover over the heading to see the welcome alert.
+3. Enter a customer ID in the input field.
+4. Click `Validate customer` to check whether the ID includes `XYZ`.
+5. Click `Click here to Register` to hide the register button.
+6. Click `Click here to generate coupon` to create a coupon if the customer ID is valid.
 
-    <button type="button" id="genCoupon">Click here to generate coupon</button>
+## Notes
+- The customer ID validation checks for the substring `XYZ`.
+- A generated coupon appends `789456` to the entered customer ID.
+- The form uses `document.write()` for output, which replaces the page content.
 
-    <script src="/Assignment - 1/app.js"></script>
-</body>
-</html>
+## Improvements
+Possible enhancements include:
+- Replacing `document.write()` with DOM updates for better page behavior
+- Adding better form validation and user feedback
+- Using valid button types and separating HTML/CSS for cleaner structure
+
+## Contact
+For questions or updates, open the HTML file and review the script in `Assignment - 1/app.js`.
